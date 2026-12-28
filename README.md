@@ -22,15 +22,14 @@
 Требуется Python 3.11 или новее.
 
 ```powershell
-py -3 -m venv .venv
+py -3.15 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Открой `.env` и замени `BEBRA_UPLOAD_TOKEN` на длинный случайный секрет. Затем задай переменную окружения перед запуском:
+Открой `.env` и замени `BEBRA_UPLOAD_TOKEN` на длинный случайный секрет. Приложение автоматически прочитает этот файл при запуске:
 
 ```powershell
-$env:BEBRA_UPLOAD_TOKEN = "сюда-вставь-свой-длинный-секрет"
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
